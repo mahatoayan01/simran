@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Derived strictly from Simran Beauty Parlour's Google Maps interior photos */
+    --bg-ivory: #f6f2ea;          /* Cream / ivory marble-veined wall tiles */
+    --bg-marble: #ede6d8;         /* Warm marble card backdrop */
+    --surface-white: #fcfaf5;     /* Crisp porcelain cream surface */
+    --surface-blush: #f4dde1;     /* Soft blush rose drapery tint */
+    --accent-rose: #d48490;       /* Dusty rose jacquard curtain */
+    --accent-rose-deep: #ab5664;  /* Deeper rose for accessible text & borders */
+    --accent-cobalt: #244f8c;     /* Signature glossy cobalt-blue salon floor */
+    --accent-cobalt-deep: #1a3a68;
+    --accent-mustard: #d9a438;    /* Warm mustard cabinet & jar lid accent */
+    --ink-charcoal: #1a1b1f;      /* Matte-black styling chairs & mirror frames */
+    --ink-muted: #58554f;         /* Warm stone muted copy */
+    --border-hairline: #dfd6c7;   /* Delicate marble-grout hairline */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-ivory);
+    color: var(--ink-charcoal);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-ivory);
+    color: var(--ink-charcoal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-devanagari {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Signature arch frame inspired by Simran's arched wall mirrors & Pinterest salon lookbooks */
+.arch-frame {
+  border-radius: 999px 999px 20px 20px;
+}
+
+.arch-card-img {
+  border-radius: 999px 999px 14px 14px;
+}
+
+/* Subtle marble vein ambient gradient */
+.marble-surface {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(244, 221, 225, 0.45), transparent 52%),
+    radial-gradient(circle at 86% 78%, rgba(217, 164, 56, 0.12), transparent 46%),
+    linear-gradient(135deg, #f6f2ea 0%, #efe8da 55%, #f6f2ea 100%);
+}
+
+/* Gentle reveal transition */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
